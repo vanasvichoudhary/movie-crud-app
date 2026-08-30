@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Form</title>
+</head>
+<body>
+
+    <h2>Add Movie</h2>
+    
+
+    <form method="POST" action="/newmovie">
+
+        <label>Poster:</label>
+        <input type="text" name="poster">
+        <br><br>
+
+        <label>Title:</label>
+        <input type="text" name="title">
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description"></textarea>
+        <br><br>
+
+        <label>Genre:</label>
+        <input type="text" name="genre">
+        <br><br>
+
+        <label>Release Year:</label>
+        <input type="number" name="releaseYear">
+        <br><br>
+
+        <label>Rating:</label>
+        <input type="number" name="rating" min="0" max="10" step="0.1">
+        <br><br>
+
+        <button type="submit">Add Movie</button>
+
+    </form>
+
+</body>
+</html>

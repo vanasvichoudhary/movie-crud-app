@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Movies</title>
+</head>
+<body>
+
+    <h1>All Movies</h1>
+
+    <% movies.forEach(function(movie) { %>
+        <img src="<%= movie.poster %>" alt="<%= movie.title %>" width="200">
+
+        <h2><%= movie.title %></h2>
+        <p><%= movie.description %></p>
+        <p>Genre: <%= movie.genre %></p>
+        <p>Release Year: <%= movie.releaseYear %></p>
+        <p>Rating: <%= movie.rating %></p>
+
+    <% }) %>
+
+</body>
+</html>

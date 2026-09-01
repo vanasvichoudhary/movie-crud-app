@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= movie.title %></title>
+</head>
+<body>
+
+    <h1><%= movie.title %></h1>
+
+    <img src="<%= movie.poster %>" alt="<%= movie.title %>" width="300">
+
+    <p><%= movie.description %></p>
+
+    <p>Genre: <%= movie.genre %></p>
+
+    <p>Release Year: <%= movie.releaseYear %></p>
+
+    <p>Rating: <%= movie.rating %></p>
+    <a href="/movie/<%= movie._id %>/edit">Edit Movie</a>
+    <form method="POST" action="/movie/<%= movie._id %>/delete">
+    <button type="submit">Delete Movie</button>
+</form>
+
+</body>
+</html>

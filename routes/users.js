@@ -31,13 +31,24 @@ router.post("/signup", function(req, res, next) {
         .catch(next);
 });
 
-router.get("/signup", function(req,res,next){
-  const user = userModel.create({
-    username: req.body.username,
-    email: req.body.email,
-    password: req.body.password
-  })
-  res.redirect("/login")
-})
+// router.get("/signup", function(req,res,next){
+//   const user = userModel.create({
+//     username: req.body.username,
+//     email: req.body.email,
+//     password: req.body.password
+//   })
+//   res.redirect("/login")
+// })
+router.get("/login", function(req, res) {
+    res.render("login");
+});
+
+router.post("/login",
+    passport.authenticate("local", {
+        successRedirect: "/allmovies",
+        failureRedirect: "/login"
+    })
+);
+
 
 module.exports = router;

@@ -16,7 +16,8 @@ poster: req.body.poster,
     description: req.body.description,
     genre: req.body.genre,
     releaseyear:req.body.releaseYear,
-    rating:req.body.rating
+    rating:req.body.rating,
+    createdBy: req.user._id
   })
     res.redirect("/allmovies")
 
@@ -36,21 +37,32 @@ router.get("/movie/:id",isLoggedIn, async function(req, res, next) {
 });
 router.get("/movie/:id/edit", isLoggedIn,async function(req, res, next){
   const movie = await movieModel.findById(req.params.id);
-   res.render("editmovie", { movie: movie });
+   if (movie.createdBy.equals(req.user._id)) {
+        res.render("editmovie", { movie: movie });
+    } else {
+        res.redirect("/allmovies");
+    }
+  
 })
 
 router.post("/movie/:id/edit", isLoggedIn,async function(req, res, next) {
 
-    await movieModel.findByIdAndUpdate(req.params.id, {
-        poster: req.body.poster,
-        title: req.body.title,
-        description: req.body.description,
-        genre: req.body.genre,
-        releaseYear: req.body.releaseYear,
-        rating: req.body.rating
-    });
+    const movie = await movieModel.findById(req.params.id);
 
-    res.redirect("/movie/" + req.params.id);
+    if (movie.createdBy.equals(req.user._id)) {
+        await movieModel.findByIdAndUpdate(req.params.id, {
+            poster: req.body.poster,
+            title: req.body.title,
+            description: req.body.description,
+            genre: req.body.genre,
+            releaseYear: req.body.releaseYear,
+            rating: req.body.rating
+        });
+
+        res.redirect("/movie/" + req.params.id);
+    } else {
+        res.redirect("/allmovies");
+    }
 
 });
 

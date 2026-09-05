@@ -5,7 +5,11 @@ const movieSchema = mongoose.Schema( {
     description: String,
     genre: String,
     releaseyear:Number,
-    rating: Number
+    rating: Number,
+    createdBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User"
+}
    
 });
 module.exports = mongoose.model("Movie", movieSchema);

@@ -9,7 +9,17 @@ const movieSchema = mongoose.Schema( {
     createdBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User"
-}
+},
+reviews: [
+    {
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User"
+        },
+        rating: Number,
+        comment: String
+    }
+]
    
 });
 module.exports = mongoose.model("Movie", movieSchema);

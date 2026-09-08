@@ -22,14 +22,14 @@ poster: req.body.poster,
     res.redirect("/allmovies")
 
 });
-router.get("/allmovies", isLoggedIn,async function(req, res, next) {
+router.get("/allmovies", async function(req, res, next) {
 
     const movies = await movieModel.find();
 
     res.render("allmovies", { movies: movies });
 });
  
-router.get("/movie/:id",isLoggedIn, async function(req, res, next) {
+router.get("/movie/:id", async function(req, res, next) {
     const movie = await movieModel.findById(req.params.id)
     res.render("movie", { movie: movie });
 
@@ -67,8 +67,30 @@ router.post("/movie/:id/edit", isLoggedIn,async function(req, res, next) {
 });
 
 router.post("/movie/:id/delete",isLoggedIn, async function(req, res, next) {
-    await movieModel.findByIdAndDelete(req.params.id);
-    res.redirect("/allmovies");
+    const movie = await movieModel.findById(req.params.id);
+
+    if (movie.createdBy.equals(req.user._id)) {
+        await movieModel.findByIdAndDelete(req.params.id);
+
+        res.redirect("/allmovies");
+    } else {
+        res.redirect("/allmovies");
+    }
+});
+
+router.post("/movie/:id/review", isLoggedIn, async function(req, res) {
+
+    const movie = await movieModel.findById(req.params.id);
+
+    movie.reviews.push({
+        user: req.user._id,
+        rating: req.body.rating,
+        comment: req.body.comment
+    });
+
+    await movie.save();
+
+    res.redirect("/movie/" + req.params.id);
 });
 
 module.exports = router;

@@ -20,6 +20,19 @@
     <form method="POST" action="/movie/<%= movie._id %>/delete">
     <button type="submit">Delete Movie</button>
 </form>
+<h2>Add your review</h2>
+
+<form method="POST" action="/movie/<%= movie._id %>/review">
+
+    <label>Rating:</label>
+    <input type="number" name="rating" min="1" max="10">
+
+    <label>Comment:</label>
+    <textarea name="comment"></textarea>
+
+    <button type="submit">Submit Review</button>
+
+</form>
 
 </body>
 </html>

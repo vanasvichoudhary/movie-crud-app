@@ -20,6 +20,7 @@
     <form method="POST" action="/movie/<%= movie._id %>/delete">
     <button type="submit">Delete Movie</button>
 </form>
+
 <h2>Add your review</h2>
 
 <form method="POST" action="/movie/<%= movie._id %>/review">
@@ -33,6 +34,36 @@
     <button type="submit">Submit Review</button>
 
 </form>
+<h2>Reviews</h2>
+
+<% if (movie.reviews.length === 0) { %>
+
+    <p>No reviews yet.</p>
+
+<% } else { %>
+
+    <% movie.reviews.forEach(function(review) { %>
+
+        <div>
+            <h3><%= review.user.username %></h3>
+            <p>Rating: <%= review.rating %>/5</p>
+            <p><%= review.comment %></p>
+            <% if (user && review.user._id.equals(user._id)) { %>
+
+    <a href="/movie/<%= movie._id %>/review/<%= review._id %>/edit">
+        Edit Review
+    </a>
+
+    <form method="POST" action="/movie/<%= movie._id %>/review/<%= review._id %>/delete">
+        <button type="submit">Delete Review</button>
+    </form>
+
+<% } %>
+        </div>
+
+    <% }) %>
+
+<% } %>
 
 </body>
 </html>

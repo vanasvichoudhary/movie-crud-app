@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Review</title>
+</head>
+<body>
+
+    <h1>Edit Review for <%= movie.title %></h1>
+
+    <form method="POST" action="/movie/<%= movie._id %>/review/<%= review._id %>/edit">
+
+        <label>Rating:</label>
+        <input
+            type="number"
+            name="rating"
+            min="1"
+            max="5"
+            value="<%= review.rating %>"
+        >
+
+        <label>Comment:</label>
+        <textarea name="comment"><%= review.comment %></textarea>
+
+        <button type="submit">Update Review</button>
+
+    </form>
+
+    <a href="/movie/<%= movie._id %>">Cancel</a>
+
+</body>
+</html>

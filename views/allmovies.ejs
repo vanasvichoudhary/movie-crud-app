@@ -3,9 +3,17 @@
 <head>
     <title>All Movies</title>
 </head>
+    
+
 <body>
 
     <h1>All Movies</h1>
+    <form method="GET" action="/allmovies" onsubmit="return false;">
+    <input type="text" name="search" id="search"  placeholder="Search movie">
+    <button type="submit">Search</button>
+</form>
+ <div id="moviesContainer">
+
 
     <% movies.forEach(function(movie) { %>
         <img src="<%= movie.poster %>" alt="<%= movie.title %>" width="200">
@@ -21,7 +29,40 @@
 
 
     <% }) %>
+    </div>
     <a href="/logout">Logout</a>
+    <script>
+    const search = document.getElementById("search");
+    const moviesContainer = document.getElementById("moviesContainer");
+
+    search.addEventListener("input", async function() {
+
+        const value = search.value;
+
+        const response = await fetch("/search?search=" + value);
+
+        const movies = await response.json();
+
+        moviesContainer.innerHTML = "";
+
+        movies.forEach(function(movie) {
+
+            moviesContainer.innerHTML += `
+                <img src="${movie.poster}" alt="${movie.title}" width="200">
+
+                <h2>${movie.title}</h2>
+                <p>${movie.description}</p>
+                <p>Genre: ${movie.genre}</p>
+                <p>Release Year: ${movie.releaseyear}</p>
+                <p>Rating: ${movie.rating}</p>
+
+                <a href="/movie/${movie._id}">View Details</a>
+
+                <hr>
+            `;
+        });
+    });
+</script>
 
 </body>
 </html>

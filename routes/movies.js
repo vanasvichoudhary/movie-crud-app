@@ -10,9 +10,19 @@ router.get('/newmovie',isLoggedIn, function(req, res, next) {
 });
 
 router.post("/newmovie",isLoggedIn, async function(req, res, next) {
+    const title = req.body.title.trim().toLowerCase();
+      const movie = await movieModel.findOne({
+    title: title,
+    releaseyear: req.body.releaseYear
+  });
+
+  if (movie) {
+    return res.redirect("/allmovies");
+  }
+
  await movieModel.create({
 poster: req.body.poster,
-    title:req.body.title,
+    title:title,
     description: req.body.description,
     genre: req.body.genre,
     releaseyear:req.body.releaseYear,
@@ -139,5 +149,20 @@ router.get("/movie/:movieId/review/:reviewId/edit", isLoggedIn, async function(r
     } else {
         res.redirect("/movie/" + req.params.movieId);
     }
+});
+router.get("/search", async function(req, res) {
+
+    const search = req.query.search;
+
+    if (!search) {
+        const movies = await movieModel.find();
+        return res.json(movies);
+    }
+
+    const movies = await movieModel.find({
+        title: { $regex: search, $options: "i" }
+    });
+
+    res.json(movies);
 });
 module.exports = router;

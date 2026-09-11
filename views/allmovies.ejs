@@ -10,7 +10,24 @@
     <h1>All Movies</h1>
     <form method="GET" action="/allmovies" onsubmit="return false;">
     <input type="text" name="search" id="search"  placeholder="Search movie">
-    <button type="submit">Search</button>
+   <select id="genre">
+    <option value="">All Genres</option>
+    <option value="Action">Action</option>
+    <option value="Comedy">Comedy</option>
+    <option value="Drama">Drama</option>
+    <option value="Romance">Romance</option>
+    <option value="Thriller">Thriller</option>
+</select>
+<select id="year">
+    <option value="">All Years</option>
+</select>
+<select id="rating">
+    <option value="">All Ratings</option>
+    <option value="8">8+</option>
+    <option value="7">7+</option>
+    <option value="6">6+</option>
+    <option value="5">5+</option>
+</select>
 </form>
  <div id="moviesContainer">
 
@@ -21,7 +38,7 @@
         <h2><%= movie.title %></h2>
         <p><%= movie.description %></p>
         <p>Genre: <%= movie.genre %></p>
-        <p>Release Year: <%= movie.releaseYear %></p>
+        <p>Release Year: <%= movie.releaseyear %></p>
         <p>Rating: <%= movie.rating %></p>
         <a href="/movie/<%= movie._id %>">View Details</a>
 
@@ -32,36 +49,62 @@
     </div>
     <a href="/logout">Logout</a>
     <script>
-    const search = document.getElementById("search");
-    const moviesContainer = document.getElementById("moviesContainer");
+   const search = document.getElementById("search");
 
-    search.addEventListener("input", async function() {
+const genre = document.getElementById("genre");
 
-        const value = search.value;
+        const year = document.getElementById("year");
 
-        const response = await fetch("/search?search=" + value);
+const moviesContainer = document.getElementById("moviesContainer");
 
-        const movies = await response.json();
+const rating = document.getElementById("rating");
+const selectedRating = rating.value;
 
-        moviesContainer.innerHTML = "";
 
-        movies.forEach(function(movie) {
+   for (let i = new Date().getFullYear(); i >= 1900; i--) {
+    year.innerHTML += `<option value="${i}">${i}</option>`;
+}
 
-            moviesContainer.innerHTML += `
-                <img src="${movie.poster}" alt="${movie.title}" width="200">
+async function searchMovies() {
 
-                <h2>${movie.title}</h2>
-                <p>${movie.description}</p>
-                <p>Genre: ${movie.genre}</p>
-                <p>Release Year: ${movie.releaseyear}</p>
-                <p>Rating: ${movie.rating}</p>
+    const value = search.value;
+    const selectedYear = year.value;
+    const selectedGenre = genre.value;
+    const rating = document.getElementById("rating");
+    const selectedRating = rating.value;
+   
 
-                <a href="/movie/${movie._id}">View Details</a>
+   const response = await fetch(
+    "/search?search=" + value + "&genre=" + selectedGenre + "&year=" + selectedYear+ "&rating=" + selectedRating
+);
+    const movies = await response.json();
 
-                <hr>
-            `;
-        });
+    moviesContainer.innerHTML = "";
+
+    movies.forEach(function(movie) {
+
+        moviesContainer.innerHTML += `
+            <img src="${movie.poster}" alt="${movie.title}" width="200">
+
+            <h2>${movie.title}</h2>
+            <p>${movie.description}</p>
+            <p>Genre: ${movie.genre}</p>
+            <p>Release Year: ${movie.releaseyear}</p>
+            <p>Rating: ${movie.rating}</p>
+
+            <a href="/movie/${movie._id}">View Details</a>
+
+            <hr>
+        `;
     });
+}
+
+search.addEventListener("input", searchMovies);
+
+genre.addEventListener("change", searchMovies);
+year.addEventListener("change", searchMovies);
+rating.addEventListener("change", searchMovies);
+    // });
 </script>
 
 </body>

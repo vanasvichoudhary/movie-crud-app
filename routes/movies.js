@@ -153,15 +153,29 @@ router.get("/movie/:movieId/review/:reviewId/edit", isLoggedIn, async function(r
 router.get("/search", async function(req, res) {
 
     const search = req.query.search;
+    const genre = req.query.genre;
+     const year = req.query.year;
+     const rating = req.query.rating;
 
-    if (!search) {
-        const movies = await movieModel.find();
-        return res.json(movies);
+    const filter = {};
+
+    if (search) {
+        filter.title = { $regex: search, $options: "i" };
     }
 
-    const movies = await movieModel.find({
-        title: { $regex: search, $options: "i" }
-    });
+    if (genre) {
+        filter.genre = { $regex: genre, $options: "i" };
+    }
+    if (year) {
+    filter.releaseyear = year;
+
+}
+  if (rating) {
+        filter.rating = { $gte: Number(rating) };
+    }
+
+
+    const movies = await movieModel.find(filter);
 
     res.json(movies);
 });

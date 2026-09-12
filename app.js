@@ -8,6 +8,7 @@ var expressSession = require("express-session");
 var passport = require("passport");
 var userModel = require("./models/user");
 require("./config/passport");
+const flash = require("connect-flash");
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -22,6 +23,7 @@ app.use(expressSession({
     saveUninitialized: false,
     secret: "hello"
 }));
+app.use(flash());
 
 app.use(passport.initialize());
 app.use(passport.session());

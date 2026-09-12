@@ -6,6 +6,13 @@
 <body>
 
     <h1><%= movie.title %></h1>
+   
+
+<% if (message.length > 0) { %>
+    <div class="alert alert-success">
+        <%= message[0] %>
+    </div>
+<% } %>
 
     <img src="<%= movie.poster %>" alt="<%= movie.title %>" width="300">
 
@@ -35,6 +42,7 @@
 
 </form>
 <h2>Reviews</h2>
+
 
 <% if (movie.reviews.length === 0) { %>
 

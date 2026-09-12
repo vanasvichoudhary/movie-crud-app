@@ -17,6 +17,7 @@ router.post("/newmovie",isLoggedIn, async function(req, res, next) {
   });
 
   if (movie) {
+      req.flash("error", "Movie already exists");
     return res.redirect("/allmovies");
   }
 
@@ -29,26 +30,36 @@ poster: req.body.poster,
     rating:req.body.rating,
     createdBy: req.user._id
   })
+  req.flash("success", "Movie added successfully");
     res.redirect("/allmovies")
 
 });
 router.get("/allmovies", async function(req, res, next) {
+     const movies = await movieModel.find();
+     const errorMessage = req.flash("error");
 
-    const movies = await movieModel.find();
+      const message = req.flash("success");
 
-    res.render("allmovies", { movies: movies });
+    res.render("allmovies", {
+        movies: movies,message: message, errorMessage:errorMessage
+    });
+    
 });
  
 router.get("/movie/:id", async function(req, res, next) {
     const movie = await movieModel.findById(req.params.id).populate("reviews.user");
-   res.render("movie", {
-    movie: movie,
-    user: req.user
-});
+     const message = req.flash("success");
+
+    res.render("movie", {
+        movie: movie,
+        user: req.user,
+        message: message
+    });
 
 
 });
 router.get("/movie/:id/edit", isLoggedIn,async function(req, res, next){
+   
   const movie = await movieModel.findById(req.params.id);
    if (movie.createdBy.equals(req.user._id)) {
         res.render("editmovie", { movie: movie });
@@ -71,7 +82,7 @@ router.post("/movie/:id/edit", isLoggedIn,async function(req, res, next) {
             releaseYear: req.body.releaseYear,
             rating: req.body.rating
         });
-
+         req.flash("success", "Movie updated successfully");
         res.redirect("/movie/" + req.params.id);
     } else {
         res.redirect("/allmovies");
@@ -84,6 +95,7 @@ router.post("/movie/:id/delete",isLoggedIn, async function(req, res, next) {
 
     if (movie.createdBy.equals(req.user._id)) {
         await movieModel.findByIdAndDelete(req.params.id);
+         req.flash("success", "Movie deleted successfully");
 
         res.redirect("/allmovies");
     } else {
@@ -102,6 +114,7 @@ router.post("/movie/:id/review", isLoggedIn, async function(req, res) {
     });
 
     await movie.save();
+      req.flash("success", "Review added successfully");
 
     res.redirect("/movie/" + req.params.id);
 });
@@ -116,6 +129,9 @@ router.post("/movie/:movieId/review/:reviewId/edit", isLoggedIn, async function(
         review.comment = req.body.comment;
 
         await movie.save();
+
+        req.flash("success", "Review updated successfully");
+
     }
 
     res.redirect("/movie/" + req.params.movieId);
@@ -132,9 +148,11 @@ router.post("/movie/:movieId/review/:reviewId/delete", isLoggedIn, async functio
 
         review.deleteOne();
         await movie.save();
+          req.flash("success", "Review deleted successfully");
     }
 
     res.redirect("/movie/" + req.params.movieId);
+
 });
 router.get("/movie/:movieId/review/:reviewId/edit", isLoggedIn, async function(req, res) {
 

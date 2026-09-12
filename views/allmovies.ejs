@@ -8,6 +8,17 @@
 <body>
 
     <h1>All Movies</h1>
+    <% if (message.length > 0) { %>
+    <div class="alert alert-success">
+        <%= message[0] %>
+    </div>
+
+<% } %>
+ <% if (errorMessage.length > 0) { %>
+        <div class="alert alert-danger">
+            <%= errorMessage[0] %>
+        </div>
+    <% } %>
     <form method="GET" action="/allmovies" onsubmit="return false;">
     <input type="text" name="search" id="search"  placeholder="Search movie">
    <select id="genre">

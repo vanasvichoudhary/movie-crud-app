@@ -10,8 +10,11 @@ router.get('/', function(req, res, next) {
 });
 
 router.get("/signup", function(req, res, next){
+     const errorMessage = req.flash("error");
  
-    res.render("signup");
+    res.render("signup", {
+        errorMessage: errorMessage
+    });
 
 })
 
@@ -25,10 +28,14 @@ router.post("/signup", function(req, res, next) {
     userModel.register(userdata, req.body.password)
         .then(function(registeredUser) {
             passport.authenticate("local")(req, res, function() {
+                  req.flash("success", "Account created successfully");
                 res.redirect("/allmovies");
             });
         })
-        .catch(next);
+        .catch(function(err){
+            req.flash("error","Username already exists");
+            res.redirect("/signup");
+        });
 });
 
 // router.get("/signup", function(req,res,next){
@@ -40,13 +47,16 @@ router.post("/signup", function(req, res, next) {
 //   res.redirect("/login")
 // })
 router.get("/login", function(req, res) {
-    res.render("login");
+     const errorMessage = req.flash("error");
+    res.render("login",{
+        errorMessage: errorMessage
+    });
 });
 
 router.post("/login",
     passport.authenticate("local", {
         successRedirect: "/allmovies",
-        failureRedirect: "/login"
+        failureRedirect: "/login",failureFlash: true
     })
 );
 

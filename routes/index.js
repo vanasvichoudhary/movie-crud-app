@@ -3,7 +3,8 @@ var router = express.Router();
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+    const errorMessage = req.flash("error");
+  res.render('index', { title: 'Express',  errorMessage: errorMessage });
 });
 
 module.exports = router;

@@ -8,7 +8,11 @@
 <body>
 
     <h1>Login</h1>
-
+        <% if (errorMessage.length > 0) { %>
+    <div class="alert alert-danger">
+        <%= errorMessage[0] %>
+    </div>
+<% } %>
     <form action="/login" method="POST">
         <label>Username:</label>
         <input type="text" name="username">

@@ -6,6 +6,11 @@
 <body>
 
     <h2>Sign Up</h2>
+    <% if (errorMessage.length > 0) { %>
+    <div class="alert alert-danger">
+        <%= errorMessage[0] %>
+    </div>
+<% } %>
 
     <form method="POST" action="/signup">
         <label>Username:</label>

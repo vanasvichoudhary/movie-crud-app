@@ -23,10 +23,15 @@
     <p>Release Year: <%= movie.releaseYear %></p>
 
     <p>Rating: <%= movie.rating %></p>
+   <% if (user && movie.createdBy.equals(user._id)) { %>
+
     <a href="/movie/<%= movie._id %>/edit">Edit Movie</a>
+
     <form method="POST" action="/movie/<%= movie._id %>/delete">
-    <button type="submit">Delete Movie</button>
-</form>
+        <button type="submit">Delete Movie</button>
+    </form>
+
+<% } %>
 
 <h2>Add your review</h2>
 

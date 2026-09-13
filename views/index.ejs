@@ -6,6 +6,11 @@
   </head>
   <body>
     <h1><%= title %></h1>
+    <% if (errorMessage.length > 0) { %>
+    <div class="alert alert-danger">
+        <%= errorMessage[0] %>
+    </div>
+<% } %>
     <p>Welcome to <%= title %></p>
   </body>
 </html>

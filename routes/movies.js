@@ -49,11 +49,13 @@ router.get("/allmovies", async function(req, res, next) {
 router.get("/movie/:id", async function(req, res, next) {
     const movie = await movieModel.findById(req.params.id).populate("reviews.user");
      const message = req.flash("success");
+       const errorMessage = req.flash("error");
 
     res.render("movie", {
         movie: movie,
         user: req.user,
-        message: message
+        message: message,
+         errorMessage: errorMessage
     });
 
 
@@ -107,17 +109,31 @@ router.post("/movie/:id/review", isLoggedIn, async function(req, res) {
 
     const movie = await movieModel.findById(req.params.id);
 
+     if (!req.body.rating || req.body.rating < 1 || req.body.rating > 5) {
+        req.flash("error", "Rating must be between 1 and 5");
+        return res.redirect("/movie/" + req.params.id);
+    }
+    console.log("COMMENT:", JSON.stringify(req.body.comment));
+
+    if (!req.body.comment || req.body.comment.trim() === "") {
+        req.flash("error", "Comment cannot be empty");
+        return res.redirect("/movie/" + req.params.id);
+    }
+
     movie.reviews.push({
         user: req.user._id,
         rating: req.body.rating,
-        comment: req.body.comment
+        comment: req.body.comment.trim()
     });
+
 
     await movie.save();
       req.flash("success", "Review added successfully");
 
     res.redirect("/movie/" + req.params.id);
 });
+
+
 router.post("/movie/:movieId/review/:reviewId/edit", isLoggedIn, async function(req, res) {
 
     const movie = await movieModel.findById(req.params.movieId);

@@ -13,6 +13,11 @@
         <%= message[0] %>
     </div>
 <% } %>
+<% if (errorMessage.length > 0) { %>
+    <div class="alert alert-danger">
+        <%= errorMessage[0] %>
+    </div>
+<% } %>
 
     <img src="<%= movie.poster %>" alt="<%= movie.title %>" width="300">
 
@@ -38,7 +43,7 @@
 <form method="POST" action="/movie/<%= movie._id %>/review">
 
     <label>Rating:</label>
-    <input type="number" name="rating" min="1" max="10">
+    <input type="number" name="rating" min="1" max="5">
 
     <label>Comment:</label>
     <textarea name="comment"></textarea>

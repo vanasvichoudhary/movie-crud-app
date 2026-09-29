@@ -28,6 +28,18 @@
     <p>Release Year: <%= movie.releaseYear %></p>
 
     <p>Rating: <%= movie.rating %></p>
+
+
+
+    <% if (movie.reviews.length > 0) { %>
+         <p>Based on <%= movie.reviews.length %> reviews</p>
+    <p>Average Review Rating: <%= averageRating %>/5</p>
+   
+<% } else { %>
+    <p>Average Review Rating: Not rated yet</p>
+<% } %>
+
+
    <% if (user && movie.createdBy.equals(user._id)) { %>
 
     <a href="/movie/<%= movie._id %>/edit">Edit Movie</a>

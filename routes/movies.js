@@ -50,12 +50,24 @@ router.get("/movie/:id", async function(req, res, next) {
     const movie = await movieModel.findById(req.params.id).populate("reviews.user");
      const message = req.flash("success");
        const errorMessage = req.flash("error");
+       let averageRating = 0;
+
+    if (movie.reviews.length > 0) {
+        let totalRating = movie.reviews.reduce(function(total, review) {
+            return total + Number(review.rating);
+        }, 0);
+
+        averageRating = (totalRating / movie.reviews.length).toFixed(1);
+    }
+
 
     res.render("movie", {
         movie: movie,
         user: req.user,
         message: message,
-         errorMessage: errorMessage
+         errorMessage: errorMessage,
+         
+        averageRating: averageRating
     });
 
 
